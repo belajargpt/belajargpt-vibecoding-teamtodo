@@ -1,5 +1,6 @@
 class TasksController < ApplicationController
-  before_action :set_task, only: %i[ show edit update destroy complete reopen ]
+  before_action :set_task,      only: %i[ show edit update destroy complete reopen ]
+  before_action :require_admin, only: :destroy
 
   def show
   end
@@ -75,5 +76,9 @@ class TasksController < ApplicationController
 
   def task_params
     params.expect(task: [ :title, :notes, :due_on, :assignee_id ])
+  end
+
+  def require_admin
+    redirect_to root_path, alert: "Admin only." unless Current.user&.admin?
   end
 end

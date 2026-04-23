@@ -1,7 +1,11 @@
 <%= turbo_frame_tag dom_id(task) do %>
   <div class="group flex items-start gap-3 py-2 px-2 hover:bg-stone-50 rounded-md">
-    <%= button_to task_path(task), method: :delete, form: { class: "flex-shrink-0", data: { turbo_confirm: "Delete task?" } }, class: "opacity-0 group-hover:opacity-100 text-stone-400 hover:text-red-600 text-xs mt-1" do %>
-      ×
+    <% if Current.user.admin? %>
+      <%= button_to task_path(task), method: :delete, form: { class: "flex-shrink-0", data: { turbo_confirm: "Delete task?" } }, class: "opacity-0 group-hover:opacity-100 text-stone-400 hover:text-red-600 text-xs mt-1" do %>
+        ×
+      <% end %>
+    <% else %>
+      <span class="flex-shrink-0 w-3"></span>
     <% end %>
 
     <% if task.completed? %>
