@@ -39,7 +39,11 @@
         </li>
       <% end %>
     </ul>
-    <%= link_to "Manage team", users_path, class: "block mt-2 px-3 text-xs text-stone-500 hover:text-stone-900 underline" %>
+    <% if Current.user.admin? %>
+      <%= link_to "Admin", admin_root_path, class: "block mt-2 px-3 text-xs #{request.path.start_with?('/admin') ? 'text-stone-900 font-medium' : 'text-stone-500 hover:text-stone-900'} underline" %>
+    <% else %>
+      <%= link_to "Team", users_path, class: "block mt-2 px-3 text-xs text-stone-500 hover:text-stone-900 underline" %>
+    <% end %>
   </div>
 
   <div class="mt-auto pt-6 border-t border-stone-200">
