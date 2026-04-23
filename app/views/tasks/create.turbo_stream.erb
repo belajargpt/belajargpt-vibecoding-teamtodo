@@ -1,0 +1,2 @@
+<%= turbo_stream.prepend "tasks", partial: "tasks/task", locals: { task: @task } %>
+<%= turbo_stream.replace "new_task_form", partial: "tasks/quick_add" %>

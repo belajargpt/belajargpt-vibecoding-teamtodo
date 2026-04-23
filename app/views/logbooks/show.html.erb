@@ -1,0 +1,22 @@
+<% content_for :title, "Logbook" %>
+
+<div class="flex items-baseline justify-between mb-6">
+  <h1 class="font-semibold text-3xl text-stone-900">Logbook</h1>
+  <%= render "shared/filter_toggle" %>
+</div>
+
+<div id="tasks">
+  <% if @groups.any? %>
+    <% @groups.each do |date, tasks| %>
+      <h2 class="text-xs font-semibold uppercase tracking-wide text-stone-500 mt-6 mb-2">
+        <% case date
+           when Date.current then %>Today<%
+           when Date.yesterday then %>Yesterday<%
+           else %><%= date.strftime("%A, %b %-d") %><% end %>
+      </h2>
+      <%= render tasks %>
+    <% end %>
+  <% else %>
+    <p class="py-16 text-center text-stone-400">No completed tasks yet.</p>
+  <% end %>
+</div>

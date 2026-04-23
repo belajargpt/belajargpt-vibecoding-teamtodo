@@ -2,6 +2,7 @@ require "test_helper"
 
 class AuthenticationFlowTest < ActionDispatch::IntegrationTest
   test "admin bootstrap: first visit allows signup" do
+    Task.unscoped.delete_all
     Invitation.delete_all
     Session.delete_all
     User.delete_all
@@ -12,6 +13,7 @@ class AuthenticationFlowTest < ActionDispatch::IntegrationTest
   end
 
   test "admin bootstrap: creating first user auto-assigns admin role and signs in" do
+    Task.unscoped.delete_all
     Invitation.delete_all
     Session.delete_all
     User.delete_all
@@ -77,6 +79,7 @@ class AuthenticationFlowTest < ActionDispatch::IntegrationTest
   end
 
   test "invalid signup re-renders form" do
+    Task.unscoped.delete_all
     Invitation.delete_all
     Session.delete_all
     User.delete_all

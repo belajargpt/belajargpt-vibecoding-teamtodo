@@ -1,0 +1,24 @@
+<% content_for :title, "Today" %>
+
+<div class="flex items-baseline justify-between mb-6">
+  <h1 class="font-semibold text-3xl text-stone-900">Today</h1>
+  <%= render "shared/filter_toggle" %>
+</div>
+
+<%= render "tasks/quick_add", default_due_on: Date.current %>
+
+<div id="tasks" class="mt-4">
+  <% if @overdue.any? %>
+    <h2 class="text-xs font-semibold uppercase tracking-wide text-red-600 mt-6 mb-2">Overdue</h2>
+    <%= render @overdue %>
+  <% end %>
+
+  <% if @due_today.any? %>
+    <h2 class="text-xs font-semibold uppercase tracking-wide text-stone-500 mt-6 mb-2"><%= Date.current.strftime("%A, %b %-d") %></h2>
+    <%= render @due_today %>
+  <% end %>
+
+  <% if @overdue.empty? && @due_today.empty? %>
+    <p class="py-16 text-center text-stone-400">Nothing due today.</p>
+  <% end %>
+</div>

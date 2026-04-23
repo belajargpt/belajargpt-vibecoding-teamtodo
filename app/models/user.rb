@@ -5,6 +5,9 @@ class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
   has_many :invitations_sent,     class_name: "Invitation", foreign_key: :invited_by_id,  dependent: :nullify
   has_many :accepted_invitations, class_name: "Invitation", foreign_key: :accepted_by_id, dependent: :nullify
+  has_many :created_tasks,        class_name: "Task",       foreign_key: :creator_id,      dependent: :nullify
+  has_many :assigned_tasks,       class_name: "Task",       foreign_key: :assignee_id,     dependent: :nullify
+  has_many :completed_tasks,      class_name: "Task",       foreign_key: :completed_by_id, dependent: :nullify
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 

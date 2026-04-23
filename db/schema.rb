@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_23_054527) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_23_055247) do
   create_table "invitations", force: :cascade do |t|
     t.datetime "accepted_at"
     t.integer "accepted_by_id"
@@ -34,6 +34,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_23_054527) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
+  create_table "tasks", force: :cascade do |t|
+    t.integer "assignee_id"
+    t.datetime "completed_at"
+    t.integer "completed_by_id"
+    t.datetime "created_at", null: false
+    t.integer "creator_id"
+    t.datetime "deleted_at"
+    t.date "due_on"
+    t.text "notes"
+    t.string "title", limit: 255, null: false
+    t.datetime "updated_at", null: false
+    t.index ["assignee_id"], name: "index_tasks_on_assignee_id"
+    t.index ["completed_by_id"], name: "index_tasks_on_completed_by_id"
+    t.index ["creator_id"], name: "index_tasks_on_creator_id"
+    t.index ["deleted_at", "completed_at", "due_on"], name: "index_tasks_on_deleted_at_and_completed_at_and_due_on"
+    t.index ["due_on"], name: "index_tasks_on_due_on"
+  end
+
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "deactivated_at"
@@ -49,4 +67,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_23_054527) do
   add_foreign_key "invitations", "users", column: "accepted_by_id"
   add_foreign_key "invitations", "users", column: "invited_by_id"
   add_foreign_key "sessions", "users"
+  add_foreign_key "tasks", "users", column: "assignee_id"
+  add_foreign_key "tasks", "users", column: "completed_by_id"
+  add_foreign_key "tasks", "users", column: "creator_id"
 end

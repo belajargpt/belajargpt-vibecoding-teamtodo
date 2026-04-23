@@ -1,0 +1,16 @@
+<% content_for :title, "Someday" %>
+
+<div class="flex items-baseline justify-between mb-6">
+  <h1 class="font-semibold text-3xl text-stone-900">Someday</h1>
+  <%= render "shared/filter_toggle" %>
+</div>
+
+<%= render "tasks/quick_add" %>
+
+<div id="tasks" class="mt-4">
+  <% if @tasks.any? %>
+    <%= render @tasks %>
+  <% else %>
+    <p class="py-16 text-center text-stone-400">No captured thoughts yet. Add one above.</p>
+  <% end %>
+</div>

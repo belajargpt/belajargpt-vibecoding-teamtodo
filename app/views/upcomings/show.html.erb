@@ -1,0 +1,19 @@
+<% content_for :title, "Upcoming" %>
+
+<div class="flex items-baseline justify-between mb-6">
+  <h1 class="font-semibold text-3xl text-stone-900">Upcoming</h1>
+  <%= render "shared/filter_toggle" %>
+</div>
+
+<%= render "tasks/quick_add" %>
+
+<div id="tasks" class="mt-4">
+  <% if @groups.any? %>
+    <% @groups.each do |date, tasks| %>
+      <h2 class="text-xs font-semibold uppercase tracking-wide text-stone-500 mt-6 mb-2"><%= date.strftime("%A, %b %-d") %></h2>
+      <%= render tasks %>
+    <% end %>
+  <% else %>
+    <p class="py-16 text-center text-stone-400">Clear skies ahead.</p>
+  <% end %>
+</div>

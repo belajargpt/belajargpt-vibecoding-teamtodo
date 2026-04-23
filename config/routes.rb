@@ -8,23 +8,20 @@ Rails.application.routes.draw do
       patch :reactivate
     end
   end
+  resources :tasks do
+    member do
+      patch :complete
+      patch :reopen
+    end
+  end
 
-  # Nav placeholders — replaced with real controllers in U10 (Phase 2).
-  get "today",    to: "home#index", as: :today
-  get "upcoming", to: "home#index", as: :upcoming
-  get "someday",  to: "home#index", as: :someday
-  get "logbook",  to: "home#index", as: :logbook
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  resource  :today,    only: :show, controller: "todays"
+  resource  :upcoming, only: :show, controller: "upcomings"
+  resource  :someday,  only: :show, controller: "somedays"
+  resource  :logbook,  only: :show, controller: "logbooks"
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
-  # Placeholder; replaced in U10 with `root "todays#index"`
-  root "home#index"
+  root "todays#show"
 end

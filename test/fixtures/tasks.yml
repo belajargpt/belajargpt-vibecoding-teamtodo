@@ -1,0 +1,46 @@
+due_today:
+  title: Review onboarding copy
+  notes: Check for typos and clarity
+  creator: admin
+  assignee: admin
+  due_on: <%= Date.current %>
+
+overdue:
+  title: Ship landing page fixes
+  creator: admin
+  assignee: member
+  due_on: <%= 2.days.ago.to_date %>
+
+upcoming:
+  title: Plan Q3 roadmap
+  creator: admin
+  assignee: admin
+  due_on: <%= 1.week.from_now.to_date %>
+
+someday:
+  title: Investigate search engine
+  notes: Not urgent, explore Meilisearch vs PgSearch
+  creator: admin
+  assignee: member
+  due_on: null
+
+completed_today:
+  title: Write weekly update
+  creator: admin
+  assignee: member
+  completed_by: member
+  completed_at: <%= 2.hours.ago %>
+  due_on: <%= Date.current %>
+
+completed_yesterday:
+  title: Schema review
+  creator: admin
+  assignee: admin
+  completed_by: admin
+  completed_at: <%= 1.day.ago %>
+
+deleted_task:
+  title: This task was deleted
+  creator: admin
+  assignee: member
+  deleted_at: <%= 1.hour.ago %>
