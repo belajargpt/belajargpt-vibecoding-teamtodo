@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_23_055247) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_23_060542) do
   create_table "invitations", force: :cascade do |t|
     t.datetime "accepted_at"
     t.integer "accepted_by_id"
@@ -32,6 +32,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_23_055247) do
     t.string "user_agent"
     t.integer "user_id", null: false
     t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "task_activities", force: :cascade do |t|
+    t.string "action", limit: 30, null: false
+    t.integer "actor_id"
+    t.json "changeset"
+    t.datetime "created_at", null: false
+    t.integer "task_id", null: false
+    t.index ["actor_id"], name: "index_task_activities_on_actor_id"
+    t.index ["task_id", "created_at"], name: "index_task_activities_on_task_id_and_created_at"
+    t.index ["task_id"], name: "index_task_activities_on_task_id"
   end
 
   create_table "tasks", force: :cascade do |t|
@@ -67,6 +78,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_23_055247) do
   add_foreign_key "invitations", "users", column: "accepted_by_id"
   add_foreign_key "invitations", "users", column: "invited_by_id"
   add_foreign_key "sessions", "users"
+  add_foreign_key "task_activities", "tasks"
+  add_foreign_key "task_activities", "users", column: "actor_id"
   add_foreign_key "tasks", "users", column: "assignee_id"
   add_foreign_key "tasks", "users", column: "completed_by_id"
   add_foreign_key "tasks", "users", column: "creator_id"

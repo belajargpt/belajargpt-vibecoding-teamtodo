@@ -1,0 +1,7 @@
+<li class="flex items-start gap-2 text-xs text-stone-500 py-1">
+  <span class="mt-1 w-1 h-1 rounded-full bg-stone-300 flex-shrink-0"></span>
+  <span class="flex-1">
+    <%= describe_activity(task_activity) %>
+    <span class="text-stone-400">· <%= time_ago_in_words(task_activity.created_at) %> ago</span>
+  </span>
+</li>

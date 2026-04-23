@@ -29,4 +29,13 @@
       <% end %>
     </div>
   <% end %>
+
+  <% if task.persisted? && task.activities.any? %>
+    <div class="mt-4 pt-4 border-t border-stone-100">
+      <h3 class="text-xs uppercase tracking-wide text-stone-400 font-semibold mb-2">Activity</h3>
+      <ul class="space-y-0">
+        <%= render task.activities.newest_first.limit(20) %>
+      </ul>
+    </div>
+  <% end %>
 <% end %>

@@ -1,11 +1,16 @@
 class Task < ApplicationRecord
   include MentionParsable
+  include ActivityRecorder
 
   belongs_to :creator,      class_name: "User", optional: true
   belongs_to :assignee,     class_name: "User", optional: true
   belongs_to :completed_by, class_name: "User", optional: true
 
+  has_many :activities, class_name: "TaskActivity", dependent: :destroy
+
   validates :title, presence: true, length: { maximum: 255 }
+
+  before_save :nullify_blank_notes
 
   default_scope { where(deleted_at: nil) }
 
@@ -27,6 +32,10 @@ class Task < ApplicationRecord
     due_on.present? && due_on < Date.current && open?
   end
 
+  def deleted?
+    deleted_at.present?
+  end
+
   def complete!(by:)
     update!(completed_at: Time.current, completed_by: by)
   end
@@ -43,7 +52,9 @@ class Task < ApplicationRecord
     update!(deleted_at: nil)
   end
 
-  def deleted?
-    deleted_at.present?
+  private
+
+  def nullify_blank_notes
+    self.notes = nil if notes.blank?
   end
 end

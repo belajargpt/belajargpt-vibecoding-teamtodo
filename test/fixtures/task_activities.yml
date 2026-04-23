@@ -1,0 +1,18 @@
+due_today_created:
+  task: due_today
+  actor: admin
+  action: created
+  created_at: <%= 3.hours.ago %>
+
+due_today_edited:
+  task: due_today
+  actor: admin
+  action: edited
+  changeset: { "title": ["Review docs", "Review onboarding copy"] }
+  created_at: <%= 2.hours.ago %>
+
+completed_today_done:
+  task: completed_today
+  actor: member
+  action: completed
+  created_at: <%= 2.hours.ago %>

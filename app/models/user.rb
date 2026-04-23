@@ -8,6 +8,7 @@ class User < ApplicationRecord
   has_many :created_tasks,        class_name: "Task",       foreign_key: :creator_id,      dependent: :nullify
   has_many :assigned_tasks,       class_name: "Task",       foreign_key: :assignee_id,     dependent: :nullify
   has_many :completed_tasks,      class_name: "Task",       foreign_key: :completed_by_id, dependent: :nullify
+  has_many :task_activities,      foreign_key: :actor_id,                                  dependent: :nullify
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 
