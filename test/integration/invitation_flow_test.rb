@@ -1,22 +1,33 @@
 require "test_helper"
 
 class InvitationFlowTest < ActionDispatch::IntegrationTest
-  test "authenticated user can generate invite link with one click" do
+  test "admin can generate invite link with one click" do
     sign_in_as users(:admin)
 
     assert_difference -> { Invitation.count }, 1 do
-      post invitations_path
+      post admin_invitations_path
     end
 
-    assert_redirected_to invitations_path
+    assert_redirected_to admin_invitations_path
     follow_redirect!
     assert_select "code", /\/invitations\//
     assert_select "button", text: "Copy link"
   end
 
-  test "unauthenticated user cannot create invitation" do
+  test "member cannot generate invite link" do
+    sign_in_as users(:member)
+
     assert_no_difference -> { Invitation.count } do
-      post invitations_path
+      post admin_invitations_path
+    end
+
+    assert_redirected_to root_path
+    assert_equal "Admin only.", flash[:alert]
+  end
+
+  test "unauthenticated user cannot access admin invitations" do
+    assert_no_difference -> { Invitation.count } do
+      post admin_invitations_path
     end
     assert_redirected_to new_session_path
   end
@@ -89,31 +100,62 @@ class InvitationFlowTest < ActionDispatch::IntegrationTest
     assert_match(/already signed in/i, flash[:alert])
   end
 
-  test "pending invitations listed on index" do
+  test "pending invitations listed on admin index" do
     sign_in_as users(:admin)
 
-    get invitations_path
+    get admin_invitations_path
     assert_response :success
     assert_select "li", minimum: 2
   end
 
-  test "expired and accepted invitations not shown on index" do
+  test "member cannot view admin invitations index" do
+    sign_in_as users(:member)
+
+    get admin_invitations_path
+    assert_redirected_to root_path
+    assert_equal "Admin only.", flash[:alert]
+  end
+
+  test "pending section excludes expired and accepted" do
     sign_in_as users(:admin)
 
-    get invitations_path
+    get admin_invitations_path
     assert_response :success
-    assert_no_match invitations(:expired).token, response.body
-    assert_no_match invitations(:accepted).token, response.body
+    body = response.body
+
+    assert_no_match(/#{invitations(:expired).token}/, body.split("History").first)
+    assert_no_match(/#{invitations(:accepted).token}/, body.split("History").first)
+  end
+
+  test "history section shows accepted and expired invitations" do
+    sign_in_as users(:admin)
+
+    get admin_invitations_path
+    assert_response :success
+    assert_select "h2", text: /History/i
+    assert_match(/Accepted/i, response.body)
+    assert_match(/Expired or revoked/i, response.body)
   end
 
   test "admin can revoke a pending invitation" do
     sign_in_as users(:admin)
     invite = invitations(:pending_one)
 
-    delete invitation_path(invite.token)
+    delete admin_invitation_path(invite.token)
 
-    assert_redirected_to invitations_path
+    assert_redirected_to admin_invitations_path
     invite.reload
     assert invite.expired?
+  end
+
+  test "member cannot revoke an invitation" do
+    sign_in_as users(:member)
+    invite = invitations(:pending_one)
+
+    delete admin_invitation_path(invite.token)
+
+    assert_redirected_to root_path
+    invite.reload
+    assert invite.pending?
   end
 end

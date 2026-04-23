@@ -25,7 +25,9 @@
   <div class="mt-8">
     <div class="flex items-center justify-between px-3 mb-2">
       <span class="text-xs uppercase tracking-wide text-stone-500 font-semibold">Team</span>
-      <%= link_to "Invite", invitations_path, class: "text-xs text-stone-500 hover:text-stone-900", title: "Invite" %>
+      <% if Current.user.admin? %>
+        <%= link_to "Invite", admin_invitations_path, class: "text-xs text-stone-500 hover:text-stone-900", title: "Invite" %>
+      <% end %>
     </div>
     <ul class="px-1">
       <% User.active.order(:name).limit(10).each do |u| %>

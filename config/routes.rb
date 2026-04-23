@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   resource :session
   resources :registrations, only: %i[ new create ]
-  resources :invitations, param: :token, only: %i[ index create show update destroy ]
+  resources :invitations, param: :token, only: %i[ show update ]
   resources :users, only: :index do
     member do
       patch :deactivate
@@ -28,6 +28,7 @@ Rails.application.routes.draw do
         patch :reactivate
       end
     end
+    resources :invitations, param: :token, only: %i[ index create destroy ]
   end
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
