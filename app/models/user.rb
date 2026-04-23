@@ -37,6 +37,10 @@ class User < ApplicationRecord
     deactivated_at.present?
   end
 
+  def last_active_admin?
+    admin? && deactivated_at.nil? && User.active.admins.count <= 1
+  end
+
   def deactivate!
     update!(deactivated_at: Time.current)
   end

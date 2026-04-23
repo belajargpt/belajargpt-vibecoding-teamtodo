@@ -2,10 +2,9 @@ Rails.application.routes.draw do
   resource :session
   resources :registrations, only: %i[ new create ]
   resources :invitations, param: :token, only: %i[ index create show update destroy ]
-  resources :users, only: %i[ index destroy ] do
+  resources :users, only: :index do
     member do
       patch :deactivate
-      patch :reactivate
     end
   end
   resources :tasks do
@@ -23,6 +22,12 @@ Rails.application.routes.draw do
   namespace :admin do
     root to: "dashboards#show"
     resource :dashboard, only: :show
+    resources :users, only: %i[ index destroy ] do
+      member do
+        patch :deactivate
+        patch :reactivate
+      end
+    end
   end
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
