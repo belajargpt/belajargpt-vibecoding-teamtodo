@@ -20,6 +20,10 @@ class Task < ApplicationRecord
   scope :upcoming,  -> { open.where(due_on: Date.current.tomorrow..) }
   scope :someday,   -> { open.where(due_on: nil) }
 
+  def self.deleted
+    unscope(where: :deleted_at).where.not(deleted_at: nil).order(deleted_at: :desc)
+  end
+
   def open?
     completed_at.nil?
   end

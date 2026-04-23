@@ -30,6 +30,11 @@ Rails.application.routes.draw do
     end
     resources :invitations, param: :token, only: %i[ index create destroy ]
     resources :audit_logs, only: :index
+    resources :deleted_tasks, only: :index do
+      member do
+        post :restore
+      end
+    end
   end
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
