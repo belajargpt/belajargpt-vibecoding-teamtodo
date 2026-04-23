@@ -1,7 +1,7 @@
 <%= turbo_frame_tag "new_task_form" do %>
   <%= form_with model: Task.new, local: false, class: "flex items-center gap-2 py-2 px-2 border-b border-stone-200" do |form| %>
     <span class="w-5 h-5 rounded-full border-2 border-dashed border-stone-300 flex-shrink-0"></span>
-    <%= form.text_field :title, required: true, placeholder: "Add a task…", class: "flex-1 text-base text-stone-900 placeholder-stone-400 border-0 p-0 focus:ring-0 focus:outline-none bg-transparent" %>
+    <%= form.text_field :title, required: true, placeholder: "Add a task… (use @name to assign)", class: "flex-1 text-base text-stone-900 placeholder-stone-400 border-0 p-0 focus:ring-0 focus:outline-none bg-transparent" %>
     <%= hidden_field_tag "task[due_on]", local_assigns[:default_due_on] if local_assigns[:default_due_on] %>
     <%= form.submit "Add", class: "text-sm text-blue-600 hover:text-blue-800 font-medium cursor-pointer" %>
   <% end %>

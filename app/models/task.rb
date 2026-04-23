@@ -1,4 +1,6 @@
 class Task < ApplicationRecord
+  include MentionParsable
+
   belongs_to :creator,      class_name: "User", optional: true
   belongs_to :assignee,     class_name: "User", optional: true
   belongs_to :completed_by, class_name: "User", optional: true

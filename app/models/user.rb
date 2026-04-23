@@ -23,6 +23,15 @@ class User < ApplicationRecord
     role == "admin"
   end
 
+  def first_name
+    name.to_s.split.first.to_s
+  end
+
+  def matches_mention?(mention)
+    mention_lower = mention.to_s.downcase
+    name.to_s.downcase == mention_lower || first_name.downcase == mention_lower
+  end
+
   def deactivated?
     deactivated_at.present?
   end
