@@ -1,0 +1,45 @@
+<div class="mx-auto md:w-2/3 w-full">
+  <h1 class="font-bold text-4xl">Audit log</h1>
+  <p class="text-stone-600 mt-2">Recent task activity across the team. Newest first.</p>
+
+  <%= form_with url: admin_audit_logs_path, method: :get, local: true, class: "mt-6 flex flex-wrap items-end gap-3" do |f| %>
+    <div class="flex flex-col">
+      <label class="text-xs uppercase tracking-wide text-stone-500 font-semibold mb-1">Actor</label>
+      <%= f.select :actor_id, @actors.map { |u| [ u.name, u.id ] }, { include_blank: "Anyone" }, class: "rounded-md border border-stone-300 px-3 py-1.5 text-sm" %>
+    </div>
+
+    <div class="flex flex-col">
+      <label class="text-xs uppercase tracking-wide text-stone-500 font-semibold mb-1">Action</label>
+      <%= f.select :action_name, @actions, { include_blank: "Any action" }, class: "rounded-md border border-stone-300 px-3 py-1.5 text-sm" %>
+    </div>
+
+    <div class="flex flex-col">
+      <label class="text-xs uppercase tracking-wide text-stone-500 font-semibold mb-1">From</label>
+      <%= f.date_field :from, value: params[:from], class: "rounded-md border border-stone-300 px-3 py-1.5 text-sm" %>
+    </div>
+
+    <div class="flex flex-col">
+      <label class="text-xs uppercase tracking-wide text-stone-500 font-semibold mb-1">To</label>
+      <%= f.date_field :to, value: params[:to], class: "rounded-md border border-stone-300 px-3 py-1.5 text-sm" %>
+    </div>
+
+    <%= f.submit "Filter", class: "rounded-md px-3 py-1.5 bg-stone-900 hover:bg-stone-700 text-white text-sm font-medium cursor-pointer" %>
+    <%= link_to "Reset", admin_audit_logs_path, class: "text-sm text-stone-500 hover:text-stone-900 underline" %>
+  <% end %>
+
+  <section class="mt-8">
+    <% if @activities.empty? %>
+      <p class="text-stone-500 mt-3">
+        <% if params[:actor_id].present? || params[:action_name].present? || params[:from].present? || params[:to].present? %>
+          No activity matches your filters.
+        <% else %>
+          No activity yet.
+        <% end %>
+      </p>
+    <% else %>
+      <ul class="mt-3 divide-y divide-stone-200 border-t border-b border-stone-200">
+        <%= render partial: "activity", collection: @activities, as: :activity %>
+      </ul>
+    <% end %>
+  </section>
+</div>

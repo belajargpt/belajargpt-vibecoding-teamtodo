@@ -1,7 +1,7 @@
 class TaskActivity < ApplicationRecord
   ACTIONS = %w[ created edited completed reopened reassigned deleted restored ].freeze
 
-  belongs_to :task
+  belongs_to :task, -> { unscope(where: :deleted_at) }
   belongs_to :actor, class_name: "User", optional: true
 
   validates :action, presence: true, inclusion: { in: ACTIONS }

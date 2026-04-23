@@ -1,0 +1,22 @@
+<li class="py-3 flex items-start justify-between gap-3">
+  <div class="flex-1 min-w-0">
+    <p class="text-sm text-stone-900">
+      <span class="font-medium"><%= activity.actor&.name || "deactivated user" %></span>
+      <span class="text-stone-600"><%= activity.action %></span>
+      <% if activity.task.present? && !activity.task.deleted? %>
+        <%= link_to activity.task.title, edit_task_path(activity.task), class: "text-stone-900 hover:underline" %>
+      <% elsif activity.task.present? %>
+        <span class="text-stone-500 line-through"><%= activity.task.title %></span>
+        <span class="text-xs text-stone-400">(deleted)</span>
+      <% else %>
+        <span class="text-stone-400">unknown task</span>
+      <% end %>
+    </p>
+    <% if activity.changeset.present? %>
+      <p class="text-xs text-stone-500 mt-0.5 font-mono truncate"><%= activity.changeset.to_json %></p>
+    <% end %>
+  </div>
+  <time class="text-xs text-stone-500 whitespace-nowrap" title="<%= activity.created_at.to_fs(:long) %>">
+    <%= time_ago_in_words(activity.created_at) %> ago
+  </time>
+</li>
