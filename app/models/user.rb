@@ -1,0 +1,33 @@
+class User < ApplicationRecord
+  ROLES = %w[admin member].freeze
+
+  has_secure_password
+  has_many :sessions, dependent: :destroy
+  has_many :invitations_sent,     class_name: "Invitation", foreign_key: :invited_by_id,  dependent: :nullify
+  has_many :accepted_invitations, class_name: "Invitation", foreign_key: :accepted_by_id, dependent: :nullify
+
+  normalizes :email_address, with: ->(e) { e.strip.downcase }
+
+  validates :name, presence: true, length: { maximum: 100 }
+  validates :role, inclusion: { in: ROLES }
+
+  scope :active,      -> { where(deactivated_at: nil) }
+  scope :deactivated, -> { where.not(deactivated_at: nil) }
+  scope :admins,      -> { where(role: "admin") }
+
+  def admin?
+    role == "admin"
+  end
+
+  def deactivated?
+    deactivated_at.present?
+  end
+
+  def deactivate!
+    update!(deactivated_at: Time.current)
+  end
+
+  def reactivate!
+    update!(deactivated_at: nil)
+  end
+end

@@ -1,0 +1,27 @@
+<div class="mx-auto md:w-2/3 w-full">
+  <div class="flex items-center justify-between">
+    <h1 class="font-bold text-4xl">Pending invites</h1>
+    <%= link_to "New invite", new_invitation_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium" %>
+  </div>
+
+  <% if @pending.empty? %>
+    <p class="text-gray-500 mt-8">No pending invites.</p>
+  <% else %>
+    <ul class="mt-6 space-y-3">
+      <% @pending.each do |invitation| %>
+        <li class="p-4 bg-gray-50 border border-gray-200 rounded-lg" data-controller="copy-link" data-copy-link-url-value="<%= invitation_url(invitation.token) %>">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <p class="font-medium text-gray-900"><%= invitation.email %></p>
+              <p class="text-xs text-gray-500 mt-1">Expires <%= time_ago_in_words(invitation.expires_at) %> from now · Invited by <%= invitation.invited_by&.name || "deactivated user" %></p>
+              <code class="block mt-2 font-mono text-xs text-gray-600 break-all"><%= invitation_url(invitation.token) %></code>
+            </div>
+            <button type="button" data-action="copy-link#copy" data-copy-link-target="button" class="rounded-md px-3 py-1.5 bg-white border border-gray-300 hover:bg-gray-50 text-sm font-medium cursor-pointer whitespace-nowrap">
+              Copy
+            </button>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</div>

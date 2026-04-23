@@ -1,0 +1,48 @@
+<aside class="hidden md:flex w-60 flex-col border-r border-stone-200 bg-white px-4 py-6 sticky top-0 h-screen">
+  <div class="px-2 mb-8">
+    <h1 class="font-semibold text-lg tracking-tight text-stone-900">TeamTodo</h1>
+  </div>
+
+  <nav class="flex flex-col gap-0.5">
+    <% nav_items = [
+      ["Today",    today_path],
+      ["Upcoming", upcoming_path],
+      ["Someday",  someday_path],
+    ] %>
+    <% nav_items.each do |label, path| %>
+      <%= link_to path, class: "px-3 py-1.5 rounded-md text-sm #{current_page?(path) ? 'bg-stone-100 text-stone-900 font-medium' : 'text-stone-600 hover:bg-stone-50'}" do %>
+        <%= label %>
+      <% end %>
+    <% end %>
+
+    <div class="my-3 border-t border-stone-200"></div>
+
+    <%= link_to logbook_path, class: "px-3 py-1.5 rounded-md text-sm #{current_page?(logbook_path) ? 'bg-stone-100 text-stone-900 font-medium' : 'text-stone-600 hover:bg-stone-50'}" do %>
+      Logbook
+    <% end %>
+  </nav>
+
+  <div class="mt-8">
+    <div class="flex items-center justify-between px-3 mb-2">
+      <span class="text-xs uppercase tracking-wide text-stone-500 font-semibold">Team</span>
+      <%= link_to "+", new_invitation_path, class: "text-stone-500 hover:text-stone-900 text-lg leading-none", title: "Invite" %>
+    </div>
+    <ul class="px-1">
+      <% User.active.order(:name).limit(10).each do |u| %>
+        <li class="px-2 py-1 text-sm text-stone-700 truncate">
+          <%= u.name %>
+          <% if u.admin? %>
+            <span class="text-xs text-blue-600">admin</span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+    <%= link_to "Manage team", users_path, class: "block mt-2 px-3 text-xs text-stone-500 hover:text-stone-900 underline" %>
+  </div>
+
+  <div class="mt-auto pt-6 border-t border-stone-200">
+    <p class="px-3 text-sm text-stone-700 truncate"><%= Current.user.name %></p>
+    <p class="px-3 text-xs text-stone-500 truncate"><%= Current.user.email_address %></p>
+    <%= button_to "Sign out", session_path, method: :delete, class: "mt-2 px-3 text-xs text-stone-500 hover:text-stone-900 underline w-full text-left" %>
+  </div>
+</aside>

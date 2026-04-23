@@ -1,0 +1,17 @@
+<div class="mx-auto md:w-2/3 w-full">
+  <h1 class="font-bold text-4xl">Invite link ready</h1>
+  <p class="text-gray-600 mt-2">Copy this link and share it with <strong><%= @invitation.email %></strong>. Link expires in 7 days.</p>
+
+  <div class="my-6 p-4 bg-gray-50 border border-gray-200 rounded-lg" data-controller="copy-link" data-copy-link-url-value="<%= invitation_url(@invitation.token) %>">
+    <div class="flex items-center gap-3">
+      <code class="flex-1 font-mono text-sm text-gray-700 break-all"><%= invitation_url(@invitation.token) %></code>
+      <button type="button" data-action="copy-link#copy" data-copy-link-target="button" class="rounded-md px-3 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium cursor-pointer whitespace-nowrap">
+        Copy link
+      </button>
+    </div>
+  </div>
+
+  <%= link_to "Invite another teammate", new_invitation_path, class: "text-blue-600 underline" %>
+  <span class="mx-2 text-gray-400">·</span>
+  <%= link_to "View pending invites", invitations_path, class: "text-blue-600 underline" %>
+</div>
