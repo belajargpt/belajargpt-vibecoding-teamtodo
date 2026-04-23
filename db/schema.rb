@@ -10,18 +10,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_23_053350) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_23_054527) do
   create_table "invitations", force: :cascade do |t|
     t.datetime "accepted_at"
     t.integer "accepted_by_id"
     t.datetime "created_at", null: false
-    t.string "email", limit: 255, null: false
     t.datetime "expires_at", null: false
     t.integer "invited_by_id"
     t.string "token", limit: 36, null: false
     t.datetime "updated_at", null: false
     t.index ["accepted_by_id"], name: "index_invitations_on_accepted_by_id"
-    t.index ["email"], name: "index_invitations_on_email"
     t.index ["expires_at"], name: "index_invitations_on_expires_at"
     t.index ["invited_by_id"], name: "index_invitations_on_invited_by_id"
     t.index ["token"], name: "index_invitations_on_token", unique: true

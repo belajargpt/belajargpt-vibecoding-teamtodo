@@ -1,26 +1,27 @@
 require "test_helper"
 
 class InvitationFlowTest < ActionDispatch::IntegrationTest
-  test "admin creates invitation and sees copy link" do
+  test "authenticated user can generate invite link with one click" do
     sign_in_as users(:admin)
 
     assert_difference -> { Invitation.count }, 1 do
-      post invitations_path, params: { invitation: { email: "newbie@teamtodo.test" } }
+      post invitations_path
     end
 
-    assert_response :success
+    assert_redirected_to invitations_path
+    follow_redirect!
     assert_select "code", /\/invitations\//
-    assert_select "button", "Copy link"
+    assert_select "button", text: "Copy link"
   end
 
   test "unauthenticated user cannot create invitation" do
     assert_no_difference -> { Invitation.count } do
-      post invitations_path, params: { invitation: { email: "x@y.com" } }
+      post invitations_path
     end
     assert_redirected_to new_session_path
   end
 
-  test "invitation acceptance creates member user and signs in" do
+  test "invite acceptance creates member user and signs in" do
     invitation = invitations(:pending_one)
 
     get invitation_path(invitation.token)
@@ -31,13 +32,14 @@ class InvitationFlowTest < ActionDispatch::IntegrationTest
       patch invitation_path(invitation.token), params: {
         user: {
           name: "New Member",
+          email_address: "new@teamtodo.test",
           password: "secret123",
           password_confirmation: "secret123"
         }
       }
     end
 
-    new_user = User.find_by(email_address: invitation.email)
+    new_user = User.find_by(email_address: "new@teamtodo.test")
     assert new_user
     assert_equal "member", new_user.role
     assert_equal "New Member", new_user.name
@@ -64,27 +66,27 @@ class InvitationFlowTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
-  test "re-invite same email expires the old invitation and creates new" do
-    sign_in_as users(:admin)
+  test "acceptance rejects an already-used email" do
+    invitation = invitations(:pending_one)
 
-    original = invitations(:pending_one)
-    assert original.pending?
-
-    assert_difference -> { Invitation.count }, 1 do
-      post invitations_path, params: { invitation: { email: original.email } }
-    end
-
-    original.reload
-    assert original.expired?
-  end
-
-  test "cannot invite existing team member" do
-    sign_in_as users(:admin)
-
-    assert_no_difference -> { Invitation.count } do
-      post invitations_path, params: { invitation: { email: users(:member).email_address } }
+    assert_no_difference -> { User.count } do
+      patch invitation_path(invitation.token), params: {
+        user: {
+          name: "Dup",
+          email_address: users(:member).email_address,
+          password: "secret123",
+          password_confirmation: "secret123"
+        }
+      }
     end
     assert_response :unprocessable_entity
+  end
+
+  test "authenticated user visiting an invite link redirects to root" do
+    sign_in_as users(:admin)
+    get invitation_path(invitations(:pending_one).token)
+    assert_redirected_to root_path
+    assert_match(/already signed in/i, flash[:alert])
   end
 
   test "pending invitations listed on index" do
@@ -102,5 +104,16 @@ class InvitationFlowTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_no_match invitations(:expired).token, response.body
     assert_no_match invitations(:accepted).token, response.body
+  end
+
+  test "admin can revoke a pending invitation" do
+    sign_in_as users(:admin)
+    invite = invitations(:pending_one)
+
+    delete invitation_path(invite.token)
+
+    assert_redirected_to invitations_path
+    invite.reload
+    assert invite.expired?
   end
 end

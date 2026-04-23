@@ -1,5 +1,6 @@
 class RegistrationsController < ApplicationController
   allow_unauthenticated_access only: %i[ new create ]
+  before_action :redirect_if_authenticated
   before_action :ensure_bootstrap_open
 
   def new
@@ -26,5 +27,9 @@ class RegistrationsController < ApplicationController
     return if User.none?
 
     redirect_to new_session_path, alert: "Signup is closed. Ask an admin to invite you."
+  end
+
+  def redirect_if_authenticated
+    redirect_to root_path if authenticated?
   end
 end

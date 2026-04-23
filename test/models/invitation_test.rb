@@ -2,21 +2,10 @@ require "test_helper"
 
 class InvitationTest < ActiveSupport::TestCase
   test "auto-generates token and expires_at on create" do
-    invitation = Invitation.create!(email: "new@teamtodo.test", invited_by: users(:admin))
+    invitation = Invitation.create!(invited_by: users(:admin))
     assert_match(/\A[0-9a-f-]{36}\z/, invitation.token)
     assert invitation.expires_at > Time.current
     assert invitation.expires_at <= 7.days.from_now + 1.second
-  end
-
-  test "normalizes email to lowercase and strips whitespace" do
-    invitation = Invitation.create!(email: "  FOO@BAR.com  ", invited_by: users(:admin))
-    assert_equal "foo@bar.com", invitation.email
-  end
-
-  test "validates email format" do
-    invitation = Invitation.new(email: "not-an-email", invited_by: users(:admin))
-    assert_not invitation.valid?
-    assert_includes invitation.errors[:email], "is invalid"
   end
 
   test "pending scope returns only non-accepted, non-expired" do
@@ -34,22 +23,10 @@ class InvitationTest < ActiveSupport::TestCase
     assert_not_includes expired, invitations(:accepted)
   end
 
-  test "invite! expires existing pending invites for same email" do
-    existing = Invitation.create!(email: "retry@teamtodo.test", invited_by: users(:admin))
-    assert existing.pending?
-
-    new_invitation = Invitation.invite!(email: "retry@teamtodo.test", invited_by: users(:admin))
-
-    existing.reload
-    assert_not existing.pending?
-    assert existing.expired?
-    assert new_invitation.pending?
-    assert_not_equal existing.token, new_invitation.token
-  end
-
-  test "invite! normalizes email before storing" do
-    invitation = Invitation.invite!(email: "  UPPER@CASE.com  ", invited_by: users(:admin))
-    assert_equal "upper@case.com", invitation.email
+  test "invite! creates a pending invitation" do
+    invitation = Invitation.invite!(invited_by: users(:admin))
+    assert invitation.pending?
+    assert_equal users(:admin), invitation.invited_by
   end
 
   test "accept! creates member user and marks invitation accepted" do
@@ -58,14 +35,14 @@ class InvitationTest < ActiveSupport::TestCase
 
     user = invitation.accept!(
       name: "Budi",
-      email_address: invitation.email,
+      email_address: "budi@teamtodo.test",
       password: "secret123",
       password_confirmation: "secret123"
     )
 
     assert user.persisted?
     assert_equal "member", user.role
-    assert_equal invitation.email, user.email_address
+    assert_equal "budi@teamtodo.test", user.email_address
     invitation.reload
     assert invitation.accepted_at.present?
     assert_equal user, invitation.accepted_by
@@ -77,7 +54,7 @@ class InvitationTest < ActiveSupport::TestCase
     assert_raises(ActiveRecord::RecordInvalid) do
       invitation.accept!(
         name: "",
-        email_address: invitation.email,
+        email_address: "badformat",
         password: "x",
         password_confirmation: "y"
       )

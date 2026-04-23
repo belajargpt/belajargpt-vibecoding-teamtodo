@@ -8,6 +8,7 @@ class User < ApplicationRecord
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 
+  validates :email_address, presence: true, uniqueness: true, format: URI::MailTo::EMAIL_REGEXP
   validates :name, presence: true, length: { maximum: 100 }
   validates :role, inclusion: { in: ROLES }
 

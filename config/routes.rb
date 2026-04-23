@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   resource :session
   resources :registrations, only: %i[ new create ]
-  resources :invitations, param: :token, only: %i[ index new create show update ]
+  resources :invitations, param: :token, only: %i[ index create show update destroy ]
   resources :users, only: %i[ index destroy ] do
     member do
       patch :deactivate

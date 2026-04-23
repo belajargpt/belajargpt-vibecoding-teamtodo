@@ -1,23 +1,19 @@
 pending_one:
-  email: pending@teamtodo.test
   token: <%= SecureRandom.uuid %>
   invited_by: admin
   expires_at: <%= 5.days.from_now %>
 
 pending_two:
-  email: another@teamtodo.test
   token: <%= SecureRandom.uuid %>
   invited_by: member
   expires_at: <%= 3.days.from_now %>
 
 expired:
-  email: expired@teamtodo.test
   token: <%= SecureRandom.uuid %>
   invited_by: admin
   expires_at: <%= 1.day.ago %>
 
 accepted:
-  email: accepted@teamtodo.test
   token: <%= SecureRandom.uuid %>
   invited_by: admin
   accepted_by: member

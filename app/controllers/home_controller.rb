@@ -1,5 +1,5 @@
 class HomeController < ApplicationController
   def index
-    render plain: "TeamTodo — signed in as #{Current.user.email_address} (placeholder, replaced in U10)"
+    # Placeholder until U10 (Phase 2) replaces this with TodaysController.
   end
 end

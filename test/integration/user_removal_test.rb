@@ -38,7 +38,7 @@ class UserRemovalTest < ActionDispatch::IntegrationTest
   test "admin can hard-delete a member; tasks/invitations nullify" do
     sign_in_as users(:admin)
     target = User.create!(name: "Temp", email_address: "temp@t.com", password: "secret", role: "member")
-    invite = Invitation.create!(email: "sent-by-temp@t.com", invited_by: target)
+    invite = Invitation.create!(invited_by: target)
 
     assert_difference -> { User.count }, -1 do
       delete user_path(target)

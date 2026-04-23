@@ -57,6 +57,25 @@ class AuthenticationFlowTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_session_path
   end
 
+  test "authenticated user visiting /session/new redirects to root" do
+    sign_in_as users(:admin)
+    get new_session_path
+    assert_redirected_to root_path
+  end
+
+  test "authenticated user visiting /registrations/new redirects to root" do
+    sign_in_as users(:admin)
+    get new_registration_path
+    assert_redirected_to root_path
+  end
+
+  test "authenticated user visiting an invite link redirects to root with alert" do
+    sign_in_as users(:admin)
+    get invitation_path(invitations(:pending_one).token)
+    assert_redirected_to root_path
+    assert_match(/already signed in/i, flash[:alert])
+  end
+
   test "invalid signup re-renders form" do
     Invitation.delete_all
     Session.delete_all
