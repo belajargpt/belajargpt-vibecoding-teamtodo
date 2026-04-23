@@ -1,4 +1,40 @@
 <div class="mx-auto md:w-2/3 w-full">
   <h1 class="font-bold text-4xl">Admin</h1>
   <p class="text-stone-600 mt-2">Team ops and observability.</p>
+
+  <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <%= link_to admin_users_path, class: "block p-4 border border-stone-200 rounded-lg bg-white hover:border-stone-300" do %>
+      <p class="text-xs uppercase tracking-wide text-stone-500 font-semibold">Team</p>
+      <p class="mt-1 text-3xl font-semibold text-stone-900"><%= @active_members %></p>
+      <p class="text-xs text-stone-500 mt-1">active · <%= @deactivated_members %> deactivated</p>
+    <% end %>
+
+    <%= link_to admin_invitations_path, class: "block p-4 border border-stone-200 rounded-lg bg-white hover:border-stone-300" do %>
+      <p class="text-xs uppercase tracking-wide text-stone-500 font-semibold">Pending invites</p>
+      <p class="mt-1 text-3xl font-semibold text-stone-900"><%= @pending_invites %></p>
+      <p class="text-xs text-stone-500 mt-1">unused invite links</p>
+    <% end %>
+
+    <%= link_to today_path(filter: "everyone"), class: "block p-4 border border-stone-200 rounded-lg bg-white hover:border-stone-300" do %>
+      <p class="text-xs uppercase tracking-wide text-stone-500 font-semibold">Open tasks</p>
+      <p class="mt-1 text-3xl font-semibold text-stone-900"><%= @open_tasks %></p>
+      <p class="text-xs text-stone-500 mt-1">
+        <% if @overdue_tasks > 0 %>
+          <span class="text-red-600 font-medium"><%= @overdue_tasks %> overdue</span> ·
+        <% end %>
+        <%= @completed_today %> completed today
+      </p>
+    <% end %>
+
+    <%= link_to admin_audit_logs_path, class: "block p-4 border border-stone-200 rounded-lg bg-white hover:border-stone-300" do %>
+      <p class="text-xs uppercase tracking-wide text-stone-500 font-semibold">Recent activity</p>
+      <p class="mt-1 text-3xl font-semibold text-stone-900"><%= @recent_activity %></p>
+      <p class="text-xs text-stone-500 mt-1">events in the last 7 days</p>
+    <% end %>
+  </div>
+
+  <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <%= link_to "Audit log", admin_audit_logs_path, class: "block p-3 border border-stone-200 rounded-lg bg-white hover:border-stone-300 text-stone-700 hover:text-stone-900" %>
+    <%= link_to "Deleted tasks", admin_deleted_tasks_path, class: "block p-3 border border-stone-200 rounded-lg bg-white hover:border-stone-300 text-stone-700 hover:text-stone-900" %>
+  </div>
 </div>

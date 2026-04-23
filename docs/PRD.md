@@ -92,6 +92,29 @@ Fitur di bawah ini sengaja ditolak. Kalau dibutuhkan serius, pilih tools lain (A
 
 ---
 
+## §7.1 Admin capability addendum (2026-04-23)
+
+PRD §7 aslinya lock admin ke satu extra capability (hard-delete user). Setelah plan `docs/plans/2026-04-23-002-feat-admin-panel-plan.md`, admin punya 5 extra capability. **Ini tidak bikin RBAC baru** — `users.role` tetap satu kolom dengan dua nilai (`admin | member`). Yang berubah: daftar action yang di-gate oleh `admin?`.
+
+**Admin-only capabilities (setelah plan ini):**
+
+1. **Hard-delete user** — purge row dari DB (existing, tidak berubah).
+2. **Invite management** — generate invite link + revoke. Sebelumnya terbuka untuk semua member.
+3. **Deactivate user lain** — soft-deactivate anggota tim lain. **Self-deactivate tetap terbuka untuk semua member** (member bisa leave team sendiri tanpa minta admin).
+4. **Reactivate user** — kembalikan `deactivated_at` ke nil.
+5. **Restore soft-deleted task** — undo `deleted_at`. Soft-delete task itu sendiri tetap terbuka untuk semua member (tidak berubah dari PRD §7 asli).
+6. **View audit log** — akses UI untuk `task_activities` (new page `/admin/audit_logs`).
+
+**Tidak berubah:**
+
+- Semua member tetap bisa: create task, edit task manapun, complete/reopen task, soft-delete task, self-deactivate.
+- Tidak ada promote/demote admin via UI — transfer admin flag via `bin/rails console` saja.
+- First-user-self-register-as-admin bootstrap tetap berlaku (`RegistrationsController`).
+
+**Rationale:** governance kepemilikan tim (siapa join / leave / di-remove) dan observability (audit log, undo delete) lebih tepat di-gate ke admin supaya member tidak sengaja mengganggu org state. PRD §7 asli dibuat sebelum ada observability layer (audit log UI, deleted tasks view) — penambahan observability itu sendiri secara alami admin-oriented, jadi di-gate ke admin tidak violate filosofi radical simplicity.
+
+---
+
 ## 8. Success criteria
 
 **Adopsi internal (tim sendiri yang pakai):**
