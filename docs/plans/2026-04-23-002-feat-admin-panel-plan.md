@@ -172,7 +172,7 @@ POST     /admin/deleted_tasks/:id/restore
 
 ## Implementation Units
 
-- [ ] U1. **Admin namespace foundation + base controller**
+- [x] U1. **Admin namespace foundation + base controller**
 
 **Goal:** Bikin `Admin::BaseController` dengan `require_admin` gate, route namespace, dan landing dashboard stub yang minimal render. Semua unit berikut build di atas foundation ini.
 
@@ -207,7 +207,7 @@ POST     /admin/deleted_tasks/:id/restore
 
 ---
 
-- [ ] U2. **Migrate team management to admin namespace**
+- [x] U2. **Migrate team management to admin namespace**
 
 **Goal:** Pindah action admin-level user ops (`index` full, `reactivate`, `destroy`, `deactivate` untuk user lain) ke `Admin::UsersController`. Existing `UsersController` di-slim ke team roster read-only + self-deactivate only. Preserve `last_active_admin?` guardrail.
 
@@ -251,7 +251,7 @@ POST     /admin/deleted_tasks/:id/restore
 
 ---
 
-- [ ] U3. **Migrate invitations to admin namespace + add history tab**
+- [x] U3. **Migrate invitations to admin namespace + add history tab**
 
 **Goal:** Pindah invitation management (index/create/destroy) ke `Admin::InvitationsController`. Non-namespaced `InvitationsController` di-slim ke `show` + `update` saja (invitee accept flow). Tambah tab history (accepted + expired + revoked) di admin view.
 
@@ -295,7 +295,7 @@ POST     /admin/deleted_tasks/:id/restore
 
 ---
 
-- [ ] U4. **Audit log view (read-only, admin-only)**
+- [x] U4. **Audit log view (read-only, admin-only)**
 
 **Goal:** Render `task_activities` di `/admin/audit_logs` dengan filter actor + action + date range. No pagination v1 (cap limit 200).
 
@@ -338,7 +338,7 @@ POST     /admin/deleted_tasks/:id/restore
 
 ---
 
-- [ ] U5. **Deleted tasks view + admin-gated restore**
+- [x] U5. **Deleted tasks view + admin-gated restore**
 
 **Goal:** Render task dengan `deleted_at IS NOT NULL` di `/admin/deleted_tasks`, admin bisa restore satu-satu. Restore action admin-only. Delete action (existing `TasksController#destroy`) tetap terbuka untuk semua member.
 
@@ -380,7 +380,7 @@ POST     /admin/deleted_tasks/:id/restore
 
 ---
 
-- [ ] U6. **Sidebar nav + admin landing link**
+- [x] U6. **Sidebar nav + admin landing link**
 
 **Goal:** Update `app/views/shared/_sidebar.html.erb`: admin lihat "Admin" section (link ke `/admin`); member tidak lihat link "Invite" lagi; rename "Manage team" jadi "Team" untuk member (linkless atau link ke `/users` read-only) dan "Admin" untuk admin.
 
@@ -413,7 +413,7 @@ POST     /admin/deleted_tasks/:id/restore
 
 ---
 
-- [ ] U7. **Dashboard stats + PRD §7.1 addendum**
+- [x] U7. **Dashboard stats + PRD §7.1 addendum**
 
 **Goal:** Isi `/admin` dashboard dengan stats yang berarti. Tulis PRD §7.1 addendum yang dokumen ekspansi admin capability dari 1 jadi 5.
 
